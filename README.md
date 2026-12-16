@@ -1,8 +1,8 @@
 # izupro　>_
 
-**От первой строки кода до своего проекта** · Windows x64 · Rust · v0.2.6
+**От первой строки кода до своего проекта** · Windows x64 и Linux · Rust · v0.2.7
 
-[**Установщик Windows**](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.6/izupro-Setup.exe) · [Переносимый EXE](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.6/izupro.exe)　 ·　 [Страница проекта](https://canek565.github.io/izupro/)　 ·　 [SHA-256](update.json)
+[**Установщик Windows**](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.7/izupro-Setup.exe) · [Переносимый EXE](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.7/izupro.exe)　 ·　 [Страница проекта](https://canek565.github.io/izupro/)　 ·　 [SHA-256](update.json)
 
 ![Главная страница izupro](preview.png)
 
@@ -21,6 +21,8 @@
 
 Окно адаптируется к ширине экрана. Уведомления появляются в правом верхнем углу. После выбора языка можно открыть профильное направление или все 100 заданий. В Python каждое направление включает 8 общих и 23 тематических урока. Масштаб окна регулируется в настройках.
 
+[Скачать для Linux](#linux)
+
 ## Как заниматься
 
 1. Скачай EXE в свою папку и запусти. Можно выбрать установщик или переносимую версию. Регистрация не нужна.
@@ -30,6 +32,43 @@
 
 ## Обновления и совместимость
 
-Приложение работает локально. Загрузка фото и проверка обновлений используют Windows PowerShell. При запуске izupro проверяет обновления на GitHub в фоне. Если есть новая версия, нажми «Обновить» в уведомлении. В настройках можно проверить версию и скачать обновление с проверкой размера и SHA-256. Во время замены закрой приложение. Текущая сборка без цифровой подписи.
+Приложение работает локально. Загрузка фото и проверка обновлений используют Windows PowerShell. В Windows при запуске izupro проверяет обновления на GitHub в фоне. Если есть новая версия, нажми «Обновить» в уведомлении. В настройках можно проверить версию и скачать обновление с проверкой размера и SHA-256. Во время замены закрой приложение. Текущая сборка без цифровой подписи.
 
 Основное меню доступно на семи языках. Расширенные задания и проекты пока на русском. Значки языков предоставлены [Devicon](devicon-license.txt).
+
+## Linux
+
+[x86-64](https://canek565.github.io/izupro/downloads/v0.2.7/izupro-linux-x86_64.tar.gz) · [ARM64](https://canek565.github.io/izupro/downloads/v0.2.7/izupro-linux-aarch64.tar.gz) · [SHA-256](downloads/v0.2.7/linux.sha256)
+
+izupro для Linux  
+  
+Открой терминал в папке загрузки и узнай архитектуру командой uname -m.  
+Для x86_64 нужен izupro-linux-x86_64.tar.gz, для aarch64 или arm64 — izupro-linux-aarch64.tar.gz.  
+Если архив уже распакован, открой терминал рядом с файлом izupro и выполни ./izupro.  
+  
+Для компьютеров Intel и AMD  
+`tar -xzf izupro-linux-x86_64.tar.gz`  
+`cd izupro-linux-x86_64`  
+`./izupro`  
+  
+Для 64-битного ARM  
+`tar -xzf izupro-linux-aarch64.tar.gz`  
+`cd izupro-linux-aarch64`  
+`./izupro`  
+  
+Если появляется Permission denied, выполни chmod +x izupro. Запускай из домашней папки.  
+Чтобы добавить izupro в меню приложений, выполни sh install.sh из распакованной папки. Права администратора не нужны.  
+Для обновления скачай свежий архив и повтори установку. Профиль хранится в ~/.local/share/izupro или $XDG_DATA_HOME/izupro. Перенести его можно через «Сохранить как…» и «Открыть профиль».  
+  
+Нужен графический сеанс X11 или Wayland с XWayland, 24/32-битный цвет и шрифт DejaVu Sans.  
+Если нужных компонентов нет, установи их через менеджер пакетов. Zenity или KDialog открывает диалог выбора файлов. Для буфера обмена нужны xclip на X11 или wl-copy на Wayland. xdg-open открывает ссылки и папки.  
+Ubuntu, Debian, Mint  
+`sudo apt install fontconfig fonts-dejavu-core xwayland zenity xclip wl-clipboard xdg-utils`  
+Fedora  
+`sudo dnf install fontconfig dejavu-sans-fonts xorg-x11-server-Xwayland zenity xclip wl-clipboard xdg-utils`  
+Arch Linux, Manjaro  
+`sudo pacman -S --needed fontconfig ttf-dejavu xorg-xwayland zenity xclip wl-clipboard xdg-utils`  
+  
+Для регулярных обновлений смотри https://canek565.github.io/izupro/#linux  
+Удаление без удаления прогресса  
+`rm -i "$HOME/.local/bin/izupro" "${XDG_DATA_HOME:-$HOME/.local/share}/applications/izupro.desktop" "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps/izupro.svg"`

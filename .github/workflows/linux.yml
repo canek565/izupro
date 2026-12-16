@@ -1,0 +1,42 @@
+name: Linux desktop smoke test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify archive and exercise the desktop window
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xdotool fonts-dejavu-core fontconfig xauth
+          cd "downloads/v$(jq -r .version update.json)"
+          sha256sum -c linux.sha256
+          tar xzf "izupro-linux-$(uname -m).tar.gz"
+          cd "izupro-linux-$(uname -m)"
+          export HOME="$RUNNER_TEMP/testhome"
+          export XDG_DATA_HOME="$HOME/.local/share"
+          sh install.sh
+          xvfb-run -a sh -ec '
+            "$HOME/.local/bin/izupro" &
+            pid=$!
+            sleep 2
+            win=$(xdotool search --name "^izupro$" | head -1)
+            test -n "$win"
+            xdotool windowfocus "$win"
+            xdotool mousemove --window "$win" 1000 44 click 1
+            sleep 1
+            xdotool type "LinuxTest"
+            xdotool key Return
+            sleep 1
+            grep -q LinuxTest "$XDG_DATA_HOME/izupro/player.izu"
+            kill "$pid"
+          '
