@@ -1,8 +1,8 @@
 # izupro　>_
 
-**От первой строки кода до своего проекта** · Windows x64 · Rust · v0.2.4
+**От первой строки кода до своего проекта** · Windows x64 · Rust · v0.2.5
 
-[**Установщик Windows**](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.4/izupro-Setup.exe) · [Переносимый EXE](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.4/izupro.exe)　 ·　 [Страница проекта](https://canek565.github.io/izupro/)　 ·　 [SHA-256](update.json)
+[**Установщик Windows**](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.5/izupro-Setup.exe) · [Переносимый EXE](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.5/izupro.exe)　 ·　 [Страница проекта](https://canek565.github.io/izupro/)　 ·　 [SHA-256](update.json)
 
 ![Главная страница izupro](preview.png)
 
