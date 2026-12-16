@@ -1,8 +1,8 @@
 # izupro　>_
 
-**От первой строки кода до своего проекта** · Windows x64 и Linux · Rust · v0.2.7
+**От первой строки кода до своего проекта** · Windows x64 и Linux · Rust · v0.2.8
 
-[**Установщик Windows**](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.7/izupro-Setup.exe) · [Переносимый EXE](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.7/izupro.exe)　 ·　 [Страница проекта](https://canek565.github.io/izupro/)　 ·　 [SHA-256](update.json)
+[**Установщик Windows**](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.8/izupro-Setup.exe) · [Переносимый EXE](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.8/izupro.exe)　 ·　 [Страница проекта](https://canek565.github.io/izupro/)　 ·　 [SHA-256](update.json)
 
 ![Главная страница izupro](preview.png)
 
@@ -32,13 +32,13 @@
 
 ## Обновления и совместимость
 
-Приложение работает локально. Загрузка фото и проверка обновлений используют Windows PowerShell. В Windows при запуске izupro проверяет обновления на GitHub в фоне. Если есть новая версия, нажми «Обновить» в уведомлении. В настройках можно проверить версию и скачать обновление с проверкой размера и SHA-256. Во время замены закрой приложение. Текущая сборка без цифровой подписи.
+Приложение работает локально. Загрузка фото и проверка обновлений используют Windows PowerShell. В Windows и Linux при запуске izupro проверяет обновления на GitHub в фоне. Если есть новая версия, нажми «Обновить» в уведомлении. В настройках можно проверить версию и скачать обновление с проверкой размера и SHA-256. Во время замены закрой приложение. Текущая сборка без цифровой подписи.
 
 Основное меню доступно на семи языках. Расширенные задания и проекты пока на русском. Значки языков предоставлены [Devicon](devicon-license.txt).
 
 ## Linux
 
-[x86-64](https://canek565.github.io/izupro/downloads/v0.2.7/izupro-linux-x86_64.tar.gz) · [ARM64](https://canek565.github.io/izupro/downloads/v0.2.7/izupro-linux-aarch64.tar.gz) · [SHA-256](downloads/v0.2.7/linux.sha256)
+[x86-64](https://canek565.github.io/izupro/downloads/v0.2.8/izupro-linux-x86_64.tar.gz) · [ARM64](https://canek565.github.io/izupro/downloads/v0.2.8/izupro-linux-aarch64.tar.gz) · [SHA-256](downloads/v0.2.8/linux.sha256)
 
 izupro для Linux  
   
@@ -58,16 +58,16 @@ izupro для Linux
   
 Если появляется Permission denied, выполни chmod +x izupro. Запускай из домашней папки.  
 Чтобы добавить izupro в меню приложений, выполни sh install.sh из распакованной папки. Права администратора не нужны.  
-Для обновления скачай свежий архив и повтори установку. Профиль хранится в ~/.local/share/izupro или $XDG_DATA_HOME/izupro. Перенести его можно через «Сохранить как…» и «Открыть профиль».  
+В Linux с версии 0.2.8 при запуске автоматически проверяются обновления. Нажми «Обновить», затем «Обновить и перезапустить». Нужны curl, tar, gzip, sha256sum и доступ на запись в папку программы. Если у тебя 0.2.7, один раз скачай свежий архив и повтори установку. Профиль хранится в ~/.local/share/izupro или $XDG_DATA_HOME/izupro. Перенести его можно через «Сохранить как…» и «Открыть профиль».  
   
 Нужен графический сеанс X11 или Wayland с XWayland, 24/32-битный цвет и шрифт DejaVu Sans.  
 Если нужных компонентов нет, установи их через менеджер пакетов. Zenity или KDialog открывает диалог выбора файлов. Для буфера обмена нужны xclip на X11 или wl-copy на Wayland. xdg-open открывает ссылки и папки.  
 Ubuntu, Debian, Mint  
-`sudo apt install fontconfig fonts-dejavu-core xwayland zenity xclip wl-clipboard xdg-utils`  
+`sudo apt install curl fontconfig fonts-dejavu-core xwayland zenity xclip wl-clipboard xdg-utils`  
 Fedora  
-`sudo dnf install fontconfig dejavu-sans-fonts xorg-x11-server-Xwayland zenity xclip wl-clipboard xdg-utils`  
+`sudo dnf install curl fontconfig dejavu-sans-fonts xorg-x11-server-Xwayland zenity xclip wl-clipboard xdg-utils`  
 Arch Linux, Manjaro  
-`sudo pacman -S --needed fontconfig ttf-dejavu xorg-xwayland zenity xclip wl-clipboard xdg-utils`  
+`sudo pacman -S --needed curl fontconfig ttf-dejavu xorg-xwayland zenity xclip wl-clipboard xdg-utils`  
   
 Для регулярных обновлений смотри https://canek565.github.io/izupro/#linux  
 Удаление без удаления прогресса  

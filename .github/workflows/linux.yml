@@ -25,6 +25,20 @@ jobs:
           export HOME="$RUNNER_TEMP/testhome"
           export XDG_DATA_HOME="$HOME/.local/share"
           sh install.sh
+          # Exercise the actual binary and UI with the checked-out package as the next release.
+          export FIXTURE="$PWD"
+          mkdir "$HOME/bin"
+          cat >"$HOME/bin/curl" <<'EOF'
+          #!/bin/sh
+          for url do :; done
+          case "$url" in
+            */linux-update.txt*) sed -E 's/ [0-9]+\.[0-9]+\.[0-9]+ / 9.9.9 /' "$FIXTURE/../../../linux-update.txt" ;;
+            *.tar.gz) cat "$FIXTURE/../izupro-linux-$(uname -m).tar.gz" ;;
+            *) exit 1 ;;
+          esac
+          EOF
+          chmod +x "$HOME/bin/curl"
+          export PATH="$HOME/bin:$PATH"
           xvfb-run -a sh -ec '
             "$HOME/.local/bin/izupro" &
             pid=$!
@@ -32,11 +46,27 @@ jobs:
             win=$(xdotool search --name "^izupro$" | head -1)
             test -n "$win"
             xdotool windowfocus "$win"
+            # Decline startup offer before editing profile.
+            xdotool mousemove --window "$win" 1120 44 click 1
+            sleep 1
             xdotool mousemove --window "$win" 1000 44 click 1
             sleep 1
             xdotool type "LinuxTest"
             xdotool key Return
             sleep 1
             grep -q LinuxTest "$XDG_DATA_HOME/izupro/player.izu"
-            kill "$pid"
+            # Recheck from settings, download, confirm, wait for a new process.
+            xdotool mousemove --window "$win" 90 450 click 1
+            sleep 1
+            xdotool mousemove --window "$win" 450 420 click 1
+            sleep 2
+            xdotool mousemove --window "$win" 990 44 click 1
+            sleep 2
+            xdotool mousemove --window "$win" 990 44 click 1
+            sleep 4
+            ! kill -0 "$pid" 2>/dev/null || exit 1
+            next=$(xdotool search --name "^izupro$" | head -1)
+            test -n "$next"
+            grep -q LinuxTest "$XDG_DATA_HOME/izupro/player.izu"
+            xdotool windowclose "$next"
           '
