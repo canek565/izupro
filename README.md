@@ -1,8 +1,8 @@
 # izupro　>_
 
-**От первой строки кода до своего проекта** · Windows x64 и Linux · Rust · v0.2.10
+**От первой строки кода до своего проекта** · Windows x64 и Linux · Rust · v0.3.0
 
-[**Установщик Windows**](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.10/izupro-Setup.exe) · [Переносимый EXE](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.10/izupro.exe)　 ·　 [Страница проекта](https://canek565.github.io/izupro/)　 ·　 [SHA-256](update.json)
+[**Установщик Windows**](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.3.0/izupro-Setup.exe) · [Переносимый EXE](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.3.0/izupro.exe)　 ·　 [Страница проекта](https://canek565.github.io/izupro/)　 ·　 [SHA-256](update.json)
 
 ![Главная страница izupro](preview.png)
 
@@ -76,7 +76,7 @@
 
 ## Linux
 
-[x86-64](https://canek565.github.io/izupro/downloads/v0.2.10/izupro-linux-x86_64.tar.gz) · [ARM64](https://canek565.github.io/izupro/downloads/v0.2.10/izupro-linux-aarch64.tar.gz) · [SHA-256](downloads/v0.2.10/linux.sha256)
+[x86-64](https://canek565.github.io/izupro/downloads/v0.3.0/izupro-linux-x86_64.tar.gz) · [ARM64](https://canek565.github.io/izupro/downloads/v0.3.0/izupro-linux-aarch64.tar.gz) · [SHA-256](downloads/v0.3.0/linux.sha256)
 
 izupro для Linux  
   
