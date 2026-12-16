@@ -1,8 +1,8 @@
 # izupro　>_
 
-**От первой строки кода до своего проекта** · Windows x64 · Rust · v0.2.2
+**От первой строки кода до своего проекта** · Windows x64 · Rust · v0.2.3
 
-[**Установщик Windows**](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.2/izupro-Setup.exe) · [Переносимый EXE](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.2/izupro.exe)　 ·　 [Страница проекта](https://canek565.github.io/izupro/)　 ·　 [SHA-256](update.json)
+[**Установщик Windows**](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.3/izupro-Setup.exe) · [Переносимый EXE](https://raw.githubusercontent.com/canek565/izupro/main/downloads/v0.2.3/izupro.exe)　 ·　 [Страница проекта](https://canek565.github.io/izupro/)　 ·　 [SHA-256](update.json)
 
 ![Главная страница izupro](preview.png)
 
@@ -30,6 +30,6 @@
 
 ## Обновления и совместимость
 
-Приложение работает локально. Загрузка фото и проверка обновлений используют Windows PowerShell. В настройках можно проверить версию и скачать обновление с проверкой размера и SHA-256. Во время замены закрой приложение. Текущая сборка без цифровой подписи.
+Приложение работает локально. Загрузка фото и проверка обновлений используют Windows PowerShell. При запуске izupro проверяет обновления на GitHub в фоне. Если есть новая версия, нажми «Обновить» в уведомлении. В настройках можно проверить версию и скачать обновление с проверкой размера и SHA-256. Во время замены закрой приложение. Текущая сборка без цифровой подписи.
 
 Основное меню доступно на семи языках. Расширенные задания и проекты пока на русском. Значки языков предоставлены [Devicon](devicon-license.txt).
